@@ -1,0 +1,308 @@
+// ─── New Request Page ─────────────────────────────────────────────────────────
+
+.new-request-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  height: 100%;
+  overflow-y: auto;
+
+  // ── Header ──────────────────────────────────────────────────────────────
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    animation: page-fade-in 0.3s ease both;
+  }
+
+  &__back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: transparent;
+    border: none;
+    color: var(--ns-text-secondary);
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    padding: 0;
+    transition: color var(--transition-fast);
+
+    &:hover {
+      color: var(--ns-text-primary);
+    }
+  }
+
+  &__header-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  &__header-icon {
+    font-size: 28px;
+    color: var(--ns-accent-blue-pale);
+  }
+
+  &__title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--ns-text-primary);
+    margin: 0;
+    line-height: var(--line-height-tight);
+  }
+
+  &__subtitle {
+    font-size: var(--font-size-sm);
+    color: var(--ns-text-secondary);
+    margin: 0;
+  }
+
+  // ── Form ─────────────────────────────────────────────────────────────────
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    animation: page-fade-in 0.35s ease both 0.1s;
+  }
+
+  // ── Submit bar ────────────────────────────────────────────────────────────
+
+  &__submit-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; // RTL: flex-start = right side visually
+    gap: var(--space-3);
+    padding: var(--space-5) 0 var(--space-8);
+    animation: page-fade-in 0.35s ease both 0.2s;
+  }
+
+  &__submit-btn.ant-btn {
+    min-width: 140px;
+    font-weight: var(--font-weight-semibold);
+    background: linear-gradient(135deg, #1d4ed8, #2563eb) !important;
+    border-color: transparent !important;
+    box-shadow: 0 2px 12px rgba(37, 99, 235, 0.35);
+
+    &:hover {
+      background: linear-gradient(135deg, #1e40af, #1d4ed8) !important;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.45);
+    }
+  }
+}
+
+// ─── Form card (section) ──────────────────────────────────────────────────────
+
+.form-card {
+  background: var(--ns-bg-surface);
+  border: 1px solid var(--ns-border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+
+  &__title {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    color: var(--ns-text-primary);
+    margin: 0;
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--ns-border-subtle);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4) var(--space-6);
+
+    &--3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+// ─── Form item ────────────────────────────────────────────────────────────────
+
+.ns-form-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+
+  &__label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--ns-text-secondary);
+    line-height: var(--line-height-tight);
+  }
+
+  &__required {
+    color: #f87171;
+  }
+
+  &__error-msg {
+    font-size: var(--font-size-xs);
+    color: #f87171;
+    line-height: 1;
+  }
+
+  // Ant Design components inside an errored item
+  &--error {
+    .ant-input {
+      border-color: #f87171 !important;
+    }
+  }
+}
+
+// Read-only input styling
+.ns-input--readonly.ant-input {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--ns-border-subtle);
+  color: var(--ns-text-secondary);
+  cursor: default;
+
+  &:focus {
+    box-shadow: none;
+    border-color: var(--ns-border-subtle);
+  }
+}
+
+// ─── Submit panel (Drawer content) ────────────────────────────────────────────
+
+.submit-panel-drawer {
+  .ant-drawer-body {
+    padding: 0;
+    background: var(--ns-bg-surface);
+  }
+
+  .ant-drawer-content {
+    background: var(--ns-bg-surface);
+    border-top: 1px solid var(--ns-border-glass);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+}
+
+.submit-panel {
+  padding: var(--space-8) var(--space-8) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 720px;
+  margin: 0 auto;
+
+  &--loading {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-10);
+    gap: var(--space-4);
+    color: var(--ns-text-secondary);
+    font-size: var(--font-size-md);
+  }
+
+  // ── Top row ───────────────────────────────────────────────────────────────
+
+  &__top {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  &__success-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    background: var(--ns-badge-approved-bg);
+    border: 1px solid var(--ns-badge-approved-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: var(--ns-badge-approved-text);
+    flex-shrink: 0;
+  }
+
+  &__success-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--ns-text-primary);
+    margin: 0;
+    line-height: var(--line-height-tight);
+  }
+
+  &__request-num {
+    font-size: var(--font-size-sm);
+    color: var(--ns-accent-blue-pale);
+    font-family: 'Courier New', monospace;
+    margin: var(--space-1) 0 0;
+  }
+
+  // ── Status row ────────────────────────────────────────────────────────────
+
+  &__status-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    background: var(--ns-badge-pending-bg);
+    border: 1px solid var(--ns-badge-pending-border);
+    border-radius: var(--radius-md);
+  }
+
+  &__status-icon {
+    font-size: 18px;
+    color: var(--ns-badge-pending-text);
+    flex-shrink: 0;
+  }
+
+  &__status-text {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    color: var(--ns-badge-pending-text);
+  }
+
+  // ── Summary ───────────────────────────────────────────────────────────────
+
+  &__summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3) var(--space-6);
+    padding: var(--space-4) var(--space-5);
+    background: var(--ns-bg-glass);
+    border: 1px solid var(--ns-border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  &__summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__summary-key {
+    font-size: var(--font-size-xs);
+    color: var(--ns-text-tertiary);
+    font-weight: var(--font-weight-medium);
+  }
+
+  &__summary-val {
+    font-size: var(--font-size-sm);
+    color: var(--ns-text-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  // ── Actions ───────────────────────────────────────────────────────────────
+
+  &__actions {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: flex-start;
+
+    .ant-btn {
+      border-radius: var(--radius-md);
+      height: 40px;
+    }
+  }
+}

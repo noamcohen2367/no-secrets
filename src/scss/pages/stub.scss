@@ -1,0 +1,45 @@
+// ─── Stub page — shared placeholder styles ────────────────────────────────────
+
+.stub-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 320px;
+  padding: var(--space-8);
+  text-align: center;
+  direction: rtl;
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-app);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-full);
+    padding: 4px 14px;
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+    font-weight: var(--font-weight-medium);
+    margin-bottom: var(--space-4);
+    letter-spacing: 0.04em;
+  }
+
+  &__title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-3);
+  }
+
+  &__description {
+    color: var(--text-secondary);
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-relaxed);
+  }
+
+  &__action {
+    margin-top: var(--space-5);
+  }
+}

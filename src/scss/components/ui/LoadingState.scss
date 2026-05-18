@@ -1,0 +1,27 @@
+// ─── LoadingState ─────────────────────────────────────────────────────────────
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-10);
+  color: var(--text-secondary);
+
+  &__spinner {
+    color: var(--color-violet);
+  }
+
+  &__label {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+  }
+
+  // Skeleton container (fills parent)
+  &--skeleton {
+    display: block;
+    padding: var(--space-4);
+    width: 100%;
+  }
+}

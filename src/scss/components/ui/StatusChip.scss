@@ -1,0 +1,66 @@
+// ─── StatusChip ───────────────────────────────────────────────────────────────
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  font-family: var(--font-family);
+
+  &--sm {
+    padding: 2px 8px;
+    font-size: 11px;
+  }
+
+  &--open {
+    background: var(--status-open-bg);
+    color: var(--status-open-text);
+    border-color: var(--status-open-border);
+  }
+
+  &--in-progress {
+    background: var(--status-inprogress-bg);
+    color: var(--status-inprogress-text);
+    border-color: var(--status-inprogress-border);
+  }
+
+  &--done {
+    background: var(--status-done-bg);
+    color: var(--status-done-text);
+    border-color: var(--status-done-border);
+  }
+
+  &--todo {
+    background: #f0f2f8;
+    color: #5a6282;
+    border-color: #d0d5e8;
+  }
+
+  &--urgent {
+    background: var(--status-urgent-bg);
+    color: var(--status-urgent-text);
+    border-color: var(--status-urgent-border);
+  }
+
+  &--overdue {
+    background: var(--status-overdue-bg);
+    color: var(--status-overdue-text);
+    border-color: var(--status-overdue-border);
+  }
+
+  // Dot indicator inside chip
+  &__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+    opacity: 0.75;
+  }
+}

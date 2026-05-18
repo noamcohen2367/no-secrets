@@ -1,0 +1,255 @@
+// ─── Login Page ───────────────────────────────────────────────────────────────
+
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100vw;
+  background: var(--ns-bg-app);
+  direction: rtl;
+  position: relative;
+  overflow: hidden;
+
+  // ── Background radial glow (decorative) ──────────────────────────────────
+
+  &__bg-glow {
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 600px;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(37, 99, 235, 0.09) 0%,
+      transparent 65%
+    );
+    pointer-events: none;
+  }
+
+  // ── Card ─────────────────────────────────────────────────────────────────
+
+  &__card {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-5);
+    width: 100%;
+    max-width: 460px;
+    padding: var(--space-10) var(--space-8);
+    background: var(--ns-bg-surface);
+    border: 1px solid var(--ns-border-glass);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--ns-shadow-card), var(--ns-shadow-glow);
+  }
+
+  // ── Shield ───────────────────────────────────────────────────────────────
+
+  &__shield-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+  }
+
+  &__shield-ring {
+    position: absolute;
+    inset: -8px;
+    border-radius: var(--radius-full);
+    background: radial-gradient(
+      circle,
+      rgba(37, 99, 235, 0.30) 0%,
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+
+  &__shield-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: #fff;
+    box-shadow: 0 4px 24px rgba(37, 99, 235, 0.45);
+    position: relative;
+    z-index: 1;
+  }
+
+  // ── Heading ──────────────────────────────────────────────────────────────
+
+  &__heading {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  &__title {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--ns-text-primary);
+    margin: 0;
+    letter-spacing: 0.02em;
+  }
+
+  &__sub {
+    font-size: var(--font-size-md);
+    color: var(--ns-text-secondary);
+    margin: 0;
+  }
+
+  // ── Classification badge ──────────────────────────────────────────────────
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-4);
+    background: var(--ns-badge-approved-bg);
+    border: 1px solid var(--ns-badge-approved-border);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    color: var(--ns-badge-approved-text);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.04em;
+  }
+
+  // ── Separator ────────────────────────────────────────────────────────────
+
+  &__sep {
+    width: 100%;
+    height: 1px;
+    background: var(--ns-border-subtle);
+  }
+
+  // ── Section ──────────────────────────────────────────────────────────────
+
+  &__section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  &__section-label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--ns-text-secondary);
+    margin: 0;
+  }
+
+  // ── Role cards ────────────────────────────────────────────────────────────
+
+  &__roles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  &__role-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-2);
+    background: var(--ns-bg-glass);
+    border: 1px solid var(--ns-border-subtle);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition:
+      border-color var(--transition-fast),
+      background var(--transition-fast),
+      box-shadow var(--transition-fast);
+    text-align: center;
+    font-family: var(--font-family);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--ns-border-glass);
+    }
+
+    &--selected {
+      background: rgba(37, 99, 235, 0.13);
+      border-color: var(--ns-accent-blue);
+      box-shadow:
+        0 0 0 1px rgba(37, 99, 235, 0.28),
+        0 0 20px rgba(37, 99, 235, 0.12);
+    }
+
+    // Light mode overrides — dark glows look wrong on a light page
+    html[data-theme="light"] & {
+      &:hover {
+        background: rgba(29, 78, 216, 0.04);
+        border-color: rgba(29, 78, 216, 0.20);
+      }
+
+      &.login-page__role-card--selected {
+        background: rgba(29, 78, 216, 0.07);
+        box-shadow:
+          0 0 0 1px rgba(29, 78, 216, 0.25),
+          0 2px 12px rgba(29, 78, 216, 0.10);
+      }
+    }
+  }
+
+  &__role-icon {
+    font-size: 22px;
+    color: var(--ns-text-tertiary);
+    line-height: 1;
+    transition: color var(--transition-fast);
+
+    .login-page__role-card--selected & {
+      color: var(--ns-accent-blue-pale);
+    }
+  }
+
+  &__role-label {
+    font-size: 11px;
+    font-weight: var(--font-weight-semibold);
+    color: var(--ns-text-secondary);
+    line-height: var(--line-height-tight);
+
+    .login-page__role-card--selected & {
+      color: var(--ns-text-primary);
+    }
+  }
+
+  // ── Form field ───────────────────────────────────────────────────────────
+
+  &__field-label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--ns-text-secondary);
+  }
+
+  // ── Submit button ─────────────────────────────────────────────────────────
+
+  &__submit.ant-btn {
+    height: 44px;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    border-radius: var(--radius-md);
+    letter-spacing: 0.02em;
+  }
+
+  // ── Footer note ───────────────────────────────────────────────────────────
+
+  &__footer-note {
+    font-size: var(--font-size-xs);
+    color: var(--ns-text-tertiary);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+}

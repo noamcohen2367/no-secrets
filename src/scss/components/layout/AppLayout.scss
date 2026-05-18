@@ -1,0 +1,25 @@
+// ─── AppLayout ────────────────────────────────────────────────────────────────
+// RTL flex row: .app-layout__sidebar renders on the RIGHT, main on the LEFT
+
+.app-layout {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+  overflow: hidden;
+  direction: rtl;
+
+  &__main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--bg-app);
+  }
+
+  &__content {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-6);
+  }
+}

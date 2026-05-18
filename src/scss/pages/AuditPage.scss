@@ -1,0 +1,138 @@
+// ─── Audit Page ───────────────────────────────────────────────────────────────
+
+.audit-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  height: 100%;
+  overflow-y: auto;
+
+  // ── Header ──────────────────────────────────────────────────────────────────
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    animation: page-fade-in 0.3s ease both;
+  }
+
+  &__title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--ns-text-primary);
+    margin: 0;
+    line-height: var(--line-height-tight);
+  }
+
+  &__subtitle {
+    font-size: var(--font-size-sm);
+    color: var(--ns-text-secondary);
+    margin: var(--space-1) 0 0;
+  }
+
+  // ── Tabs ────────────────────────────────────────────────────────────────────
+
+  &__tabs {
+    flex: 1;
+    animation: page-fade-in 0.4s ease both 0.12s;
+
+    .ant-tabs-nav {
+      margin-bottom: 0;
+    }
+
+    .ant-tabs-content-holder {
+      padding-top: var(--space-4);
+    }
+  }
+}
+
+// ─── Tab label with badge ─────────────────────────────────────────────────────
+
+.audit-tab {
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 18px;
+    padding: 0 var(--space-1);
+    background: rgba(255, 255, 255, 0.10);
+    border-radius: var(--radius-full);
+    font-size: 11px;
+    font-weight: var(--font-weight-semibold);
+    color: var(--ns-text-secondary);
+    line-height: 1;
+  }
+
+  // ── Toolbar row ──────────────────────────────────────────────────────────────
+
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-4);
+    background: var(--ns-bg-glass);
+    border: 1px solid var(--ns-border-subtle);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-4);
+  }
+
+  &__count {
+    font-size: var(--font-size-sm);
+    color: var(--ns-text-secondary);
+  }
+
+  &__count-num {
+    font-weight: var(--font-weight-bold);
+    color: var(--ns-text-primary);
+    margin-inline-end: var(--space-1);
+  }
+}
+
+// ─── Audit table ──────────────────────────────────────────────────────────────
+
+.audit-table {
+  &.ant-table-wrapper .ant-table {
+    background: var(--ns-bg-surface);
+    border: 1px solid var(--ns-border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  &.ant-table-wrapper .ant-table-thead > tr > th {
+    background: var(--ns-bg-surface-2);
+    color: var(--ns-text-secondary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    border-bottom: 1px solid var(--ns-border-subtle);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  &.ant-table-wrapper .ant-table-tbody > tr > td {
+    border-bottom: 1px solid var(--ns-border-subtle);
+    color: var(--ns-text-primary);
+    font-size: var(--font-size-sm);
+    vertical-align: middle;
+  }
+
+  &.ant-table-wrapper .ant-table-tbody > tr:hover > td {
+    background: var(--ns-bg-glass);
+  }
+}
+
+// ─── Monospace values (IDs, emails, request numbers) ─────────────────────────
+
+.audit-mono {
+  font-family: 'Courier New', monospace;
+  font-size: var(--font-size-xs);
+  color: var(--ns-accent-blue-pale);
+  letter-spacing: 0.02em;
+}

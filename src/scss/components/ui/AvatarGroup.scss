@@ -1,0 +1,63 @@
+// ─── AvatarGroup ──────────────────────────────────────────────────────────────
+
+.avatar-group {
+  display: inline-flex;
+  align-items: center;
+  // In RTL, avatars overlap to the left; we reverse so the first avatar is rightmost
+  flex-direction: row-reverse;
+
+  &__item {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--bg-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: var(--font-weight-semibold);
+    color: #fff;
+    cursor: default;
+    flex-shrink: 0;
+    transition: transform var(--transition-fast);
+    position: relative;
+
+    // Overlap: each item shifts right over the previous (RTL)
+    &:not(:last-child) {
+      margin-left: -8px;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      z-index: 2;
+    }
+
+    &--overflow {
+      background: var(--bg-app);
+      color: var(--text-secondary);
+      border-color: var(--border-default);
+      font-size: 10px;
+    }
+  }
+
+  // Size variants
+  &--sm &__item {
+    width: 22px;
+    height: 22px;
+    font-size: 9px;
+
+    &:not(:last-child) {
+      margin-left: -6px;
+    }
+  }
+
+  &--lg &__item {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+
+    &:not(:last-child) {
+      margin-left: -10px;
+    }
+  }
+}
